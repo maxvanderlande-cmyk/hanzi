@@ -93,6 +93,9 @@ textarea{min-height:120px;resize:vertical}
 .pair{display:flex;gap:10px;justify-content:center;align-items:center}
 .pair .spk.sm{width:52px;height:52px;font-size:22px}
 #streak{cursor:pointer}
+.exm{display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin-top:8px;padding:12px 14px;background:var(--soft);border-radius:12px}
+.exm .z{font-size:20px;line-height:1.4}.exm .p{color:var(--red);font-size:14px}.exm .en{font-size:13px;color:var(--mute)}
+.exm mark{background:transparent;color:var(--red);font-weight:700}
 </style>
 </head>
 <body>
@@ -110,7 +113,7 @@ textarea{min-height:120px;resize:vertical}
 <script>
 /* Loads the vocabulary files one by one, in order, from either this folder or a data/ folder. */
 (function () {
-  const files = ["hsk1a.js", "hsk1b.js", "energy.js"];
+  const files = ["hsk1a.js", "hsk1b.js", "energy.js", "examples1.js", "examples2.js"];
   const load = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => { s.remove(); res(false); }; document.head.appendChild(s); });
   window.dataReady = (async () => { const missing = []; for (const f of files) { if (!(await load(f)) && !(await load("data/" + f))) missing.push(f); } return missing; })();
 })();
@@ -360,6 +363,13 @@ const $ = s => document.querySelector(s), app = $("#app");
 let tab = "home", session = null, lesson = null, tq = null, lq = null;
 let chat = { scn: "free", msgs: [], busy: false, err: "", draft: "" };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+// Example sentence for a word (from examples1.js / examples2.js), with the word picked out in red.
+function exHTML(w) {
+  const e = (window.EXAMPLES || {})[w.id]; if (!e) return "";
+  const base = esc(w.h.replace(/…/g, "")), z = esc(e.z).split(base).join("<mark>" + base + "</mark>");
+  return `<div class="exm"><div style="flex:1"><div class="z">${z}</div><div class="p">${esc(e.p)}</div><div class="en">${esc(e.e)}</div></div><button class="spk" data-ex="1" style="width:40px;height:40px;font-size:18px">🔊</button></div>`;
+}
+function bindEx(w) { const b = document.querySelector("[data-ex]"); if (b) b.onclick = ev => { ev.stopPropagation(); speak(window.EXAMPLES[w.id].z); }; }
 
 function streak() {
   let d = today(), n = 0; if (!(S.log[d] && S.log[d].reviews)) d--;
@@ -435,10 +445,10 @@ function viewLesson() {
     app.innerHTML = `<div class="bar"><i style="width:${L.i / u.words.length * 100}%"></i></div>
       <div class="card"><div class="hint" style="text-align:right">Word ${L.i + 1} of ${u.words.length}</div>
       <div class="face"><div class="hanzi">${esc(w.h)}</div><div class="pinyin">${esc(w.p)}</div><div class="mean">${esc(w.m)}</div>
-      <button class="spk" id="spk">🔊</button><div class="hint">Say it out loud, then tap Next</div></div></div>
+      <button class="spk" id="spk">🔊</button>${exHTML(w)}<div class="hint">Say it out loud, then tap Next</div></div></div>
       <button class="btn" id="n">${L.i + 1 < u.words.length ? "Next word" : "On to the sentences"}</button>
       <button class="btn alt small" id="p" ${L.i ? "" : "disabled"}>Previous word</button>`;
-    $("#spk").onclick = () => speak(w.h);
+    $("#spk").onclick = () => speak(w.h); bindEx(w);
     $("#n").onclick = () => { if (L.i + 1 < u.words.length) L.i++; else L.phase = "examples"; viewLesson(); };
     $("#p").onclick = () => { L.i--; viewLesson(); };
     if (S.settings.autoplay) setTimeout(() => speak(w.h), 200); return;
@@ -614,11 +624,11 @@ function viewStudy() {
   <div class="card"><div class="hint" style="text-align:right">${u.e} ${esc(u.t)} · ${session.queue.length} left</div>
   <div class="face" id="face">${session.shown ? `
       <div class="hanzi">${esc(w.h)}</div><div class="pinyin">${esc(w.p)}</div><div class="mean">${esc(w.m)}</div>
-      <button class="spk" id="spk">🔊</button>` : front(w)}</div></div>
+      <button class="spk" id="spk">🔊</button>${exHTML(w)}` : front(w)}</div></div>
   ${session.shown ? `<div class="rate">${[0, 1, 2, 3].map(r => `<button class="r${r}" data-r="${r}">${["Again", "Hard", "Good", "Easy"][r]}<small>${nextLabel(c, r)}</small></button>`).join("")}</div>`
       : `<button class="btn" id="show">Show answer</button>`}
   <button class="btn alt small" id="quit">End session</button>`;
-  const spk = $("#spk"); if (spk) spk.onclick = e => { e.stopPropagation(); speak(w.h); };
+  const spk = $("#spk"); if (spk) spk.onclick = e => { e.stopPropagation(); speak(w.h); }; if (session.shown) bindEx(w);
   if (!session.shown) {
     const reveal = () => { session.shown = true; viewStudy(); if (S.settings.autoplay) speak(w.h); };
     $("#show").onclick = reveal; $("#face").onclick = e => { if (e.target.id !== "spk") reveal(); };
