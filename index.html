@@ -108,6 +108,10 @@ textarea{min-height:120px;resize:vertical}
 .cpy{font-size:20px;color:var(--red);font-weight:600}
 .brow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
 .brow span{color:var(--mute);min-width:96px;flex:none;font-size:13px;padding-top:2px}
+.ph{display:flex;gap:10px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.ph:first-child{border-top:0}
+.ph .tx{flex:1;min-width:0}.ph .z{font-size:24px;line-height:1.35}.ph .p{color:var(--red);font-size:15px}.ph .en{font-size:14px}.ph .nw{font-size:12px;color:var(--mute);margin-top:4px}
+.ph .bt{display:flex;gap:8px;flex:none}.ph .spk,.sm2{width:42px;height:42px;font-size:18px}.ph .on{color:var(--good);font-size:12px}
+.shbig{font-size:40px;line-height:1.35;text-align:center;margin:10px 0}.shbtns{display:flex;gap:10px;justify-content:center;margin:14px 0}.shbtns .spk{width:64px;height:64px;font-size:26px}
 </style>
 </head>
 <body>
@@ -128,7 +132,7 @@ textarea{min-height:120px;resize:vertical}
 (function () {
   const files = ["hsk1a.js", "hsk1b.js", "energy.js", "examples1.js", "examples2.js"];
   const load = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => { s.remove(); res(false); }; document.head.appendChild(s); });
-  window.dataReady = (async () => { const missing = []; for (const f of files) { if (!(await load(f)) && !(await load("data/" + f))) missing.push(f); } if (!(await load("chars.js"))) await load("data/chars.js"); return missing; })();
+  window.dataReady = (async () => { const missing = []; for (const f of files) { if (!(await load(f)) && !(await load("data/" + f))) missing.push(f); } if (!(await load("chars.js"))) await load("data/chars.js"); if (!(await load("phrases.js"))) await load("data/phrases.js"); return missing; })();
 })();
 </script>
 <script>
@@ -139,7 +143,7 @@ GROUPS.forEach((set, gi) => set.units.forEach(u => { u.g = gi; UNITS.push(u); })
 UNITS.forEach((u, ui) => { u.words = u.w.split("\n").map(l => { const [h, p, m] = l.split("|"); const o = { id: h, h, p, m, u: ui }; WORDS.push(o); BYID[h] = o; return o; }); });
 const CUSTOM_UNIT = { t: "My words", e: "✏️" };
 let ALL = WORDS.slice();   // built-in words plus your own
-const unitOf = w => w.u >= 0 ? UNITS[w.u] : CUSTOM_UNIT;
+const unitOf = w => w.u >= 0 ? UNITS[w.u] : w.u === -2 ? PHRASE_UNIT : CUSTOM_UNIT;
 function rebuild() {
   Object.keys(BYID).forEach(k => { if (BYID[k].u === -1) delete BYID[k]; });
   ALL = WORDS.slice();
@@ -150,6 +154,15 @@ function rebuild() {
 const KEY = "hanzi.v2", KEYSTORE = "hanzi.key";   // the API key is stored separately so backups never include it
 const CHARS = {};   // character breakdowns from chars.js
 (window.CHAR_DATA || "").split("\n").forEach(l => { const p = l.split("|"); if (p.length === 6) CHARS[p[0]] = { c: p[0], py: p[1], rad: p[2], parts: p[3], sound: p[4], tip: p[5] }; });
+const PHRASE_UNIT = { t: "Phrases", e: "💬" }, PHEMES = [], PHALL = [];   // phrase bank from phrases.js
+(function () { let cur = null;
+  (window.PHRASE_DATA || "").split("\n").forEach(l => { l = l.trim(); if (!l) return;
+    if (l.startsWith("##")) { const a = l.slice(2).trim().split("|"); cur = { e: a[0].trim(), t: (a[1] || "").trim(), items: [] }; PHEMES.push(cur); return; }
+    const a = l.split("|"); if (!cur || a.length < 3) return;
+    const id = "ph:" + a[0].trim(); if (BYID[id]) return;
+    const o = { id, h: a[0].trim(), p: a[1].trim(), m: a[2].trim(), u: -2 }; cur.items.push(o); PHALL.push(o); BYID[id] = o; }); })();
+const KNOWNCH = new Set(WORDS.map(w => w.h).join(""));
+const newChars = h => [...new Set([...h].filter(c => /[\u4e00-\u9fff]/.test(c) && !KNOWNCH.has(c)))];
 const DEF = { cards: {}, units: {}, custom: [], charCache: {}, log: {}, settings: { front: "hanzi", autoplay: true, rate: 0.8, theme: "dark", model: "claude-haiku-5-5" } };
 let S;
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -186,7 +199,7 @@ function schedule(card, rating, day) {
 function nextLabel(card, rating) { if (rating === 0) return "<1m"; return schedule(card || {}, rating, 0).interval + "d"; }
 function dueIds() {
   const d = today();
-  return ALL.filter(w => S.cards[w.id] && S.cards[w.id].due <= d).sort((a, b) => S.cards[a.id].due - S.cards[b.id].due).map(w => w.id);
+  return ALL.concat(PHALL).filter(w => S.cards[w.id] && S.cards[w.id].due <= d).sort((a, b) => S.cards[a.id].due - S.cards[b.id].due).map(w => w.id);
 }
 const nextUnit = () => UNITS.findIndex((u, i) => !S.units[i]);
 function bump(n) { const l = S.log[today()] = S.log[today()] || { reviews: 0 }; l.reviews += n; }
@@ -431,10 +444,10 @@ function streak() {
 }
 function render() {
   window.scrollTo(0, 0);
-  const hl = { lesson: "learn", mine: "learn", tones: "home", study: "home", listen: "home", progress: "home" }[tab] || tab;
+  const hl = { lesson: "learn", mine: "learn", phrases: "learn", shadow: "learn", tones: "home", study: "home", listen: "home", progress: "home" }[tab] || tab;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === hl));
   $("#streak").textContent = streak() ? "🔥 " + streak() + " day" + (streak() > 1 ? "s" : "") : "";
-  ({ home: viewHome, learn: viewLearn, lesson: viewLesson, study: viewStudy, browse: viewBrowse, settings: viewSettings, tones: viewTones, listen: viewListen, progress: viewProgress, mine: viewMine, tutor: viewTutor })[tab]();
+  ({ home: viewHome, learn: viewLearn, lesson: viewLesson, study: viewStudy, browse: viewBrowse, settings: viewSettings, tones: viewTones, listen: viewListen, progress: viewProgress, mine: viewMine, tutor: viewTutor, phrases: viewPhrases, shadow: viewShadow })[tab]();
   if (MISSING.length) app.insertAdjacentHTML("afterbegin", `<div class="card" style="border-color:var(--red);margin-bottom:14px"><b>⚠️ Vocabulary files not found</b><p>The app couldn't load: <b>${MISSING.join(", ")}</b>. Make sure ${MISSING.length > 1 ? "these files are" : "this file is"} uploaded to your GitHub repository, in the same place as index.html, then reload.</p></div>`);
 }
 function go(t) { tab = t; if (t !== "lesson") lesson = null; if (t !== "study") session = null; if (t !== "tones") tq = null; if (t !== "listen") lq = null; render(); }
@@ -465,7 +478,7 @@ function viewHome() {
 }
 function go2(t) { tab = t; render(); }
 function viewLearn() {
-  const nu = nextUnit(); let last = -1, out = `<button class="unit" id="mine"><span class="e">✏️</span><span class="t"><b>My words</b><span>${S.custom.length} word${S.custom.length === 1 ? "" : "s"} · add your own vocabulary</span></span><span class="st">Open</span></button>`;
+  const nu = nextUnit(); let last = -1, out = `<button class="unit" id="phr"><span class="e">💬</span><span class="t"><b>Phrase bank</b><span>${PHALL.length} everyday phrases · ordering, travel, business</span></span><span class="st">Open</span></button><button class="unit" id="mine"><span class="e">✏️</span><span class="t"><b>My words</b><span>${S.custom.length} word${S.custom.length === 1 ? "" : "s"} · add your own vocabulary</span></span><span class="st">Open</span></button>`;
   UNITS.forEach((u, i) => {
     if (u.g !== last) { out += `<h3 class="sec">${esc(GROUPS[u.g].group)}</h3>`; last = u.g; }
     out += `<button class="unit ${S.units[i] ? "done" : ""} ${i === nu ? "next" : ""}" data-i="${i}">
@@ -475,6 +488,7 @@ function viewLearn() {
   app.innerHTML = out;
   document.querySelectorAll(".unit[data-i]").forEach(b => b.onclick = () => startLesson(+b.dataset.i));
   $("#mine").onclick = () => go("mine");
+  $("#phr").onclick = () => { ph.t = null; go("phrases"); };
 }
 
 /* ----- Lesson flow: intro -> teach each word -> sentences -> quiz -> result ----- */
@@ -723,6 +737,48 @@ function viewBrowse() {
 }
 
 /* ----- My words ----- */
+/* ---------- Phrase bank ---------- */
+const ph = { t: null, i: 0 };
+const phOn = o => !!S.cards[o.id];
+function viewPhrases() {
+  if (!PHEMES.length) { app.innerHTML = `<div class="card"><b>Phrase bank not found</b><p>Upload phrases.js next to index.html.</p><button class="btn alt" id="bk">Back</button></div>`; $("#bk").onclick = () => go("learn"); return; }
+  if (ph.t === null) {
+    app.innerHTML = `<button class="chip" id="bk" style="margin-bottom:12px">‹ Lessons</button><h2 style="margin:0 0 6px">💬 Phrase bank</h2><p class="hint" style="margin-top:0">Tap a theme to listen, then add its phrases to your flashcards.</p>` +
+      PHEMES.map((t, i) => { const n = t.items.filter(phOn).length;
+        return `<button class="unit ${n === t.items.length && n ? "done" : ""}" data-t="${i}"><span class="e">${t.e}</span><span class="t"><b>${esc(t.t)}</b><span>${t.items.length} phrases${n ? " · " + n + " on flashcards" : ""}</span></span><span class="st">${n === t.items.length && n ? "✓ Added" : "Open"}</span></button>`; }).join("");
+    $("#bk").onclick = () => go("learn");
+    document.querySelectorAll(".unit[data-t]").forEach(b => b.onclick = () => { ph.t = +b.dataset.t; render(); });
+    return;
+  }
+  const t = PHEMES[ph.t], fresh = t.items.filter(o => !phOn(o)).length;
+  app.innerHTML = `<button class="chip" id="bk" style="margin-bottom:12px">‹ All phrases</button><h2 style="margin:0 0 10px">${t.e} ${esc(t.t)}</h2>
+    <button class="btn" id="sh" style="margin-top:0">🎧 Listen and repeat</button>
+    <button class="btn alt" id="addall" ${fresh ? "" : "disabled"}>${fresh ? "＋ Add " + fresh + " phrase" + (fresh > 1 ? "s" : "") + " to flashcards" : "✓ All on your flashcards"}</button>
+    <div class="card" style="padding:4px 14px;margin-top:14px">${t.items.map((o, i) => { const nc = newChars(o.h);
+      return `<div class="ph"><div class="tx"><div class="z" data-bd="${esc(o.h)}">${esc(o.h)}</div><div class="p">${esc(o.p)}</div><div class="en">${esc(o.m)}</div>
+        ${nc.length ? `<div class="nw">New characters: ${nc.map(esc).join(" ")}</div>` : ""}${phOn(o) ? `<div class="on">✓ on flashcards</div>` : ""}</div>
+        <div class="bt"><button class="spk" data-pl="${i}" aria-label="Play">🔊</button><button class="spk" data-pl="${i}" data-slow="1" aria-label="Play slowly">🐢</button></div></div>`; }).join("")}</div>`;
+  $("#bk").onclick = () => { ph.t = null; render(); };
+  $("#sh").onclick = () => { ph.i = 0; go("shadow"); };
+  $("#addall").onclick = () => { t.items.forEach(o => { if (!S.cards[o.id]) S.cards[o.id] = { ease: 2.5, interval: 0, reps: 0, lapses: 0, due: today() }; }); save(); render(); };
+  document.querySelectorAll("[data-pl]").forEach(b => b.onclick = () => speak(t.items[+b.dataset.pl].h, !!b.dataset.slow));
+}
+// Listen and repeat: hear it slowly, hear it at speed, say it aloud, move on.
+function viewShadow() {
+  const t = PHEMES[ph.t]; if (!t) return go("phrases");
+  const o = t.items[ph.i], last = ph.i === t.items.length - 1;
+  app.innerHTML = `<div class="bar"><i style="width:${(ph.i + 1) / t.items.length * 100}%"></i></div>
+    <div class="card" style="text-align:center"><div class="hint">${t.e} ${esc(t.t)} · ${ph.i + 1} of ${t.items.length}</div>
+      <div class="shbig" data-bd="${esc(o.h)}">${esc(o.h)}</div><div class="cpy">${esc(o.p)}</div><div class="en" style="margin-top:6px">${esc(o.m)}</div>
+      <div class="shbtns"><button class="spk" id="slow" aria-label="Slow">🐢</button><button class="spk" id="norm" aria-label="Normal">🔊</button></div>
+      <div class="hint">Listen, then say it out loud. Repeat until it feels natural.</div></div>
+    <div style="display:flex;gap:10px"><button class="btn alt" id="prev" ${ph.i ? "" : "disabled"}>‹ Back</button><button class="btn" id="next">${last ? "Finish" : "Next ›"}</button></div>`;
+  $("#slow").onclick = () => speak(o.h, true); $("#norm").onclick = () => speak(o.h);
+  $("#prev").onclick = () => { ph.i--; render(); };
+  $("#next").onclick = () => { if (last) go("phrases"); else { ph.i++; render(); } };
+  if (S.settings.autoplay) setTimeout(() => speak(o.h, true), 250);
+}
+
 function viewMine() {
   app.innerHTML = `<div class="card"><h2 style="margin-top:0">✏️ My words</h2>
     <p>Add one word per line, in the form <b>汉字 | pinyin | meaning</b>. Or type just the Chinese and Claude will fill in the pinyin and meaning${getKey() ? "" : " (add an API key in Settings first)"}.</p>

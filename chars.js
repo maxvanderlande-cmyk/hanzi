@@ -391,7 +391,65 @@ window.CHAR_DATA = `你|nǐ|亻 person|亻 person + 尔 ěr|尔 ěr|-
 塞|sài|土 earth|-|-|Used for its sound in 塞拉利昂. Also sè "to stuff".
 拉|lā|扌 hand|扌 hand + 立 lì|立 lì|Hand radical: to pull.
 利|lì|刂 knife|禾 grain + 刂 knife|-|A knife cutting grain: sharp, profit.
-昂|áng|日 sun|日 sun + 卬 áng|卬 áng|Used for its sound in 塞拉利昂.`;
+昂|áng|日 sun|日 sun + 卬 áng|卬 áng|Used for its sound in 塞拉利昂.
+丢|diū|丿 stroke|丿 stroke + 去 go|-|Something slips away and you go without it: lost
+久|jiǔ|丿 stroke|-|-|A long time: a stroke that drags on and on
+付|fù|亻 person|亻 person + 寸 hand|-|A person's hand handing over money: to pay
+信|xìn|亻 person|亻 person + 言 speech|-|A person's word: trust, a letter, a message
+停|tíng|亻 person|亻 person + 亭 pavilion|亭 tíng|A person stopping at a pavilion: to stop
+刷|shuā|刂 knife|尸 body + 巾 cloth + 刂 knife|-|A brush scrubbing cloth: to brush, to swipe a card
+加|jiā|力 strength|力 strength + 口 mouth|-|Strength plus a voice joining in: to add
+单|dān|十 ten|-|-|Simplified form of 單: single, a bill or list
+卡|kǎ|卜 divination|上 up + 下 down|-|Up and down jammed together: stuck, a card
+卫|wèi|卩 seal|-|-|Here it only gives the sound "wei" in the name 大卫 (David)
+只|zhǐ|口 mouth|口 mouth + 八 eight|-|Only; as a measure word for animals it is read zhī
+号|hào|口 mouth|口 mouth + 丂 breath|-|Calling out a number: a number, a call
+周|zhōu|口 mouth|冂 border + 土 earth + 口 mouth|-|A full circuit all the way round: week, around
+啤|pí|口 mouth|口 mouth + 卑 low|卑 bēi|A drink for the mouth; 啤酒 píjiǔ is beer
+地|dì|土 earth|土 earth + 也 also|也 yě|Earth, ground: also makes a place or a "-ly" ending
+址|zhǐ|土 earth|土 earth + 止 stop|止 zhǐ|Land where you stop: an address, a site
+审|shěn|宀 roof|宀 roof + 申 extend|申 shēn|Examining carefully under a roof: to review
+展|zhǎn|尸 body|-|-|To spread out and show: to exhibit, to progress
+带|dài|巾 cloth|-|-|A belt of cloth: to carry, to bring along
+干|gān|干 dry|-|-|Dry. 干杯 gānbēi (cheers) literally means "dry the cup"
+建|jiàn|廴 stride|廴 stride + 聿 brush|-|Laying things out step by step: to build
+律|lǜ|彳 step|彳 step + 聿 brush|聿 yù|Rules you follow step by step: law
+微|wēi|彳 step|-|-|Tiny: 微信 Wēixìn is WeChat, literally "micro message"
+愉|yú|忄 heart|忄 heart + 俞 yú|俞 yú|A happy heart: joyful
+护|hù|扌 hand|扌 hand + 户 door|户 hù|A hand guarding the door: to protect
+救|jiù|攵 strike|求 seek + 攵 strike|求 qiú|Reaching out and taking action: to rescue
+文|wén|文 writing|-|-|Writing and culture: 中文 is the Chinese language
+无|wú|无 without|-|-|Without, none: 无线 wúxiàn means wireless
+核|hé|木 wood|木 wood + 亥 hài|亥 hài|The wooden core of a fruit: a core, to check
+款|kuǎn|欠 owe|-|-|A sum owed: money, a payment
+法|fǎ|氵 water|氵 water + 去 go|-|Rules that flow like water: law, method
+照|zhào|灬 fire|昭 bright + 灬 fire|昭 zhāo|Fire lighting something up: to shine, photo; 护照 is passport
+用|yòng|用 use|-|-|Looks like a bucket with a handle: to use
+直|zhí|目 eye|十 ten + 目 eye + 乚 hook|-|An eye looking along a line: straight
+稍|shāo|禾 grain|禾 grain + 肖 xiāo|肖 xiāo|A little grain: slightly; 稍等 is "wait a moment"
+素|sù|糸 silk|-|-|Plain undyed silk: plain; 素食 sùshí is vegetarian food
+线|xiàn|纟 silk|纟 silk + 戋 small|戋 jiān|Silk thread: a line, a thread
+络|luò|纟 silk|纟 silk + 各 each|各 gè|Threads joined into a web: a network
+者|zhě|耂 old|耂 old + 日 sun|-|A person who does something: -er, -ist
+联|lián|耳 ear|-|-|Joined together: to connect, to contact
+舒|shū|舌 tongue|舍 house + 予 give|-|At ease: comfortable; 舒服 shūfu
+英|yīng|艹 grass|艹 grass + 央 centre|央 yāng|A flower: outstanding; 英国 is Britain
+订|dìng|讠 speech|讠 speech + 丁 dīng|丁 dīng|Words that fix things in place: to book, to order
+讨|tǎo|讠 speech|讠 speech + 寸 hand|-|Speaking to ask or demand: to discuss
+论|lùn|讠 speech|讠 speech + 仑 lún|仑 lún|Speech with reasoning: to discuss, theory
+转|zhuǎn|车 vehicle|车 vehicle + 专 zhuān|专 zhuān|A wheel turning: to turn
+辣|là|辛 hot|辛 hot + 束 bundle|-|Sharp and hot like chilli: spicy
+迷|mí|辶 walk|辶 walk + 米 rice|米 mǐ|Wandering among tiny grains of rice: lost, hooked
+退|tuì|辶 walk|辶 walk + 艮 gèn|-|Walking backwards: to retreat, to check out
+遍|biàn|辶 walk|辶 walk + 扁 flat|扁 biǎn|Going all the way round: everywhere, a time through
+邮|yóu|阝 city|由 from + 阝 city|由 yóu|Post going from town to town: mail
+酒|jiǔ|酉 wine jar|氵 water + 酉 wine jar|酉 yǒu|Liquid from a wine jar: alcohol
+铁|tiě|钅 metal|钅 metal + 失 lose|-|Iron; 地铁 dìtiě (underground iron) is the metro
+需|xū|雨 rain|雨 rain + 而 and|-|Waiting out the rain: to need
+顺|shùn|页 page|川 river + 页 head|-|A head going with the flow: smooth
+食|shí|食 food|-|-|Food: something good to eat
+饱|bǎo|饣 food|饣 food + 包 wrap|包 bāo|Food wrapped up inside you: full
+`;
 
 // Pinyin for radicals and components that are not stand-alone words in the app (char pinyin, comma separated).
-window.COMP_PY = "口 kǒu,亻 rén,讠 yán,氵 shuǐ,木 mù,辶 chuò,宀 mián,心 xīn,王 wáng,土 tǔ,扌 shǒu,纟 sī,阝 fù,刂 dāo,忄 xīn,竹 zhú,艹 cǎo,钅 jīn,又 yòu,囗 wéi,夕 xī,欠 qiàn,广 guǎng,页 yè,攵 pū,青 qīng,彳 chì,冖 mì,巾 jīn,灬 huǒ,冫 bīng,斤 jīn,田 tián,止 zhǐ,寸 cùn,乙 yǐ,丨 gǔn,且 qiě,禾 hé,贝 bèi,方 fāng,户 hù,各 gè,戈 gē,亠 tóu,隹 zhuī,乍 zhà,矢 shǐ,云 yún,占 zhān,元 yuán,虫 chóng,立 lì,己 jǐ,殳 shū,糸 mì,冂 jiōng,者 zhě,艮 gèn,丿 piě,马 mǎ,父 fù,巴 bā,匚 fāng,饣 shí,夬 guài,刀 dāo,犭 quǎn,主 zhǔ,令 lìng,丁 dīng,彡 shān,丶 zhǔ,亅 jué,亡 wáng,鸟 niǎo,至 zhì,穴 xué,疒 nè,石 shí,尔 ěr,射 shè,畏 wèi,勺 sháo,文 wén,尼 ní,丩 jiū,只 zhī,玉 yù,匕 bǐ,故 gù,相 xiāng,壴 zhù,爪 zhǎo,爫 zhǎo,垂 chuí,乞 qǐ,曷 hé,反 fǎn,采 cǎi,平 píng,山 shān,戋 jiān,干 gān,其 qí,才 cái,侯 hóu,卓 zhuó,奇 qí,句 jù,豕 shǐ,厶 sī,廾 gǒng,凵 qiǎn,执 zhí,兑 duì,与 yǔ,交 jiāo,吾 wú,舌 shé,礻 shì,景 jǐng,此 cǐ,亲 qīn,曼 màn,更 gèng,尚 shàng,曰 yuē,彦 yàn,弓 gōng,未 wèi,亥 hài,乃 nǎi,加 jiā,免 miǎn,毋 wú,台 tái,卜 bǔ,禸 róu,孝 xiào,井 jǐng,斿 yóu,氏 shì,㕣 yǎn,毛 máo,示 shì,耂 lǎo,式 shì,音 yīn,斥 chì,首 shǒu,召 zhào,寺 sì,牙 yá,士 shì,夭 yāo,夂 zhǐ,丙 bǐng,约 yuē,自 zì,永 yǒng,包 bāo,舛 chuǎn,昌 chāng,易 yì,求 qiú,监 jiān,彐 jì,另 lìng,昔 xī,尢 wāng,尤 yóu,旦 dàn,原 yuán,吉 jí,炭 tàn,竟 jìng,⺌ xiǎo,犬 quǎn,壮 zhuàng,谷 gǔ,办 bàn,义 yì,炎 yán,半 bàn,付 fù,州 zhōu,卬 áng";
+window.COMP_PY = "尸 shī,卑 bēi,也 yě,申 shēn,亭 tíng,俞 yú,聿 yù,昭 zhāo,肖 xiāo,央 yāng,仑 lún,专 zhuān,扁 biǎn,由 yóu,酉 yǒu,失 shī,而 ér,川 chuān,舍 shè,予 yǔ,束 shù,辛 xīn,廴 yǐn,卩 jié,无 wú,食 shí,雨 yǔ,耳 ěr,丂 kǎo,力 lì,米 mǐ,车 chē,言 yán,十 shí,八 bā,去 qù,上 shàng,下 xià,目 mù,乚 yǐn,日 rì,火 huǒ,人 rén,口 kǒu,亻 rén,讠 yán,氵 shuǐ,木 mù,辶 chuò,宀 mián,心 xīn,王 wáng,土 tǔ,扌 shǒu,纟 sī,阝 fù,刂 dāo,忄 xīn,竹 zhú,艹 cǎo,钅 jīn,又 yòu,囗 wéi,夕 xī,欠 qiàn,广 guǎng,页 yè,攵 pū,青 qīng,彳 chì,冖 mì,巾 jīn,灬 huǒ,冫 bīng,斤 jīn,田 tián,止 zhǐ,寸 cùn,乙 yǐ,丨 gǔn,且 qiě,禾 hé,贝 bèi,方 fāng,户 hù,各 gè,戈 gē,亠 tóu,隹 zhuī,乍 zhà,矢 shǐ,云 yún,占 zhān,元 yuán,虫 chóng,立 lì,己 jǐ,殳 shū,糸 mì,冂 jiōng,者 zhě,艮 gèn,丿 piě,马 mǎ,父 fù,巴 bā,匚 fāng,饣 shí,夬 guài,刀 dāo,犭 quǎn,主 zhǔ,令 lìng,丁 dīng,彡 shān,丶 zhǔ,亅 jué,亡 wáng,鸟 niǎo,至 zhì,穴 xué,疒 nè,石 shí,尔 ěr,射 shè,畏 wèi,勺 sháo,文 wén,尼 ní,丩 jiū,只 zhī,玉 yù,匕 bǐ,故 gù,相 xiāng,壴 zhù,爪 zhǎo,爫 zhǎo,垂 chuí,乞 qǐ,曷 hé,反 fǎn,采 cǎi,平 píng,山 shān,戋 jiān,干 gān,其 qí,才 cái,侯 hóu,卓 zhuó,奇 qí,句 jù,豕 shǐ,厶 sī,廾 gǒng,凵 qiǎn,执 zhí,兑 duì,与 yǔ,交 jiāo,吾 wú,舌 shé,礻 shì,景 jǐng,此 cǐ,亲 qīn,曼 màn,更 gèng,尚 shàng,曰 yuē,彦 yàn,弓 gōng,未 wèi,亥 hài,乃 nǎi,加 jiā,免 miǎn,毋 wú,台 tái,卜 bǔ,禸 róu,孝 xiào,井 jǐng,斿 yóu,氏 shì,㕣 yǎn,毛 máo,示 shì,耂 lǎo,式 shì,音 yīn,斥 chì,首 shǒu,召 zhào,寺 sì,牙 yá,士 shì,夭 yāo,夂 zhǐ,丙 bǐng,约 yuē,自 zì,永 yǒng,包 bāo,舛 chuǎn,昌 chāng,易 yì,求 qiú,监 jiān,彐 jì,另 lìng,昔 xī,尢 wāng,尤 yóu,旦 dàn,原 yuán,吉 jí,炭 tàn,竟 jìng,⺌ xiǎo,犬 quǎn,壮 zhuàng,谷 gǔ,办 bàn,义 yì,炎 yán,半 bàn,付 fù,州 zhōu,卬 áng";
