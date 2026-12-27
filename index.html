@@ -367,6 +367,15 @@ function pickVoice() {
 if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 /* ---------- Character breakdown: tap any hanzi to see what it is made of ---------- */
 const charInfo = c => CHARS[c] || S.charCache[c] || null;
+// Pinyin for radicals and parts: from chars.js (COMP_PY) or from the character's own entry.
+const COMPPY = {}; (window.COMP_PY || "").split(",").forEach(p => { const a = p.split(" "); if (a[1]) COMPPY[a[0]] = a[1]; });
+const HASTONE = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
+// "女 woman + 子 child" becomes "女 (nǚ) woman + 子 (zǐ) child"; parts that already carry pinyin are left alone.
+function addPy(str) {
+  return String(str || "").replace(/([\u2e80-\u2fdf\u3400-\u9fff])(\s+)([^\s+]+)/g, (m, c, sp, next) => {
+    if (HASTONE.test(next) || next[0] === "(") return m;
+    const py = COMPPY[c] || (CHARS[c] && CHARS[c].py); return py ? `${c} (${py})${sp}${next}` : m; });
+}
 async function askCharInfo(c) {
   const out = await askClaude("You explain Chinese characters to a British English beginner. Reply with ONLY a JSON object, no other text.",
     [{ role: "user", content: "Break down the simplified Chinese character " + c + ". Return {\"py\": pinyin with a tone mark, \"rad\": the radical and its English meaning like \"女 woman\", \"parts\": components like \"女 woman + 子 child\" or \"-\", \"sound\": the phonetic component and its pinyin like \"马 mǎ\" or \"-\", \"tip\": one short memory aid or \"-\"}. Be accurate and use \"-\" if you are not sure." }], 400);
@@ -383,7 +392,7 @@ function openBreakdown(text) {
       </div><button class="x" aria-label="Close">✕</button></div>
     ${chars.map(c => { const i = charInfo(c);
       return `<div class="cblock"><div class="chead"><div class="cbig">${esc(c)}</div><div style="flex:1"><div class="cpy">${i ? esc(i.py) : ""}</div><div class="hint">${i && i.ai ? "Explained by Claude" : ""}</div></div><button class="spk" data-say="${esc(c)}" aria-label="Play">🔊</button></div>` +
-        (i ? row("Radical", i.rad) + row("Built from", i.parts) + row("Sound clue", i.sound !== "-" ? i.sound + " (hints at how it is said)" : "-") + row("💡 Memory aid", i.tip) +
+        (i ? row("Radical", addPy(i.rad)) + row("Built from", addPy(i.parts)) + row("Sound clue", i.sound !== "-" ? i.sound + " (hints at how it is said)" : "-") + row("💡 Memory aid", i.tip) +
              (i.parts === "-" && i.sound === "-" && i.tip === "-" ? `<div class="brow"><span></span><span style="min-width:0">A basic shape that isn't usually split any further.</span></div>` : "")
            : `<div class="brow"><span></span><div>No breakdown stored for this character yet.${getKey() ? `<br><button class="chip ask" data-c="${esc(c)}" style="margin-top:8px">Ask Claude to break it down</button>` : `<br><span class="hint">Add a Claude API key in Settings and I can explain it.</span>`}</div></div>`) + `</div>`; }).join("")}
     <p class="note">Breakdowns were written by Claude from general knowledge, not from a dictionary. Sound clues are rough guides, and memory aids help you remember; they aren't always the real history.</p></div>`;
